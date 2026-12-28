@@ -143,6 +143,8 @@ const ToolbarLink = /* @__PURE__ */ React.forwardRef<ToolbarLinkElement, Toolbar
             }
 
             if (event.key === ' ') {
+              // prevent page scroll if using the space key to activate the link
+              event.preventDefault();
               event.currentTarget.click();
             }
           })}

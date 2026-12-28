@@ -73,6 +73,21 @@ describe('keys from focusable descendants', () => {
   });
 });
 
+describe('Space on a ToolbarLink', () => {
+  afterEach(cleanup);
+
+  it('does not scroll the page', () => {
+    render(
+      <Toolbar.Root>
+        <Toolbar.Link href="#">Link</Toolbar.Link>
+      </Toolbar.Root>,
+    );
+    // `fireEvent` returns `false` when the default action was prevented
+    expect(fireEvent.keyDown(screen.getByText('Link'), { key: ' ' })).toBe(false);
+    expect(fireEvent.keyDown(screen.getByText('Link'), { key: 'Enter' })).toBe(true);
+  });
+});
+
 describe('Toolbar.Root', () => {
   afterEach(cleanup);
   it('spreads props it does not consume onto the element it renders', () => {
